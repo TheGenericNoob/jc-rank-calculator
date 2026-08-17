@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 JC Rank Points Calculator</title>
+  <style>
+    :root {
+      --primary-color: #2563eb;
+      --bg-color: #ffffff;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 20px;
+      margin: 0;
+    }
+
+    .calculator-card {
+      max-width: 580px;
+      margin: 40px auto;
+      background: var(--card-bg);
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .title {
+      font-size: 1.5rem;
+      text-align: center;
+      margin: 0 0 6px 0;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 24px 0;
+    }
+
+    .form-row {
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-row label {
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .form-row select {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      font-size: 0.95rem;
+      width: 130px;
+      cursor: pointer;
+    }
+
+    .section-header {
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 24px 0 12px 0;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 4px;
+    }
+
+    .score-container {
+      margin-top: 28px;
+      padding: 20px;
+      background-color: #eff6ff;
+      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+      text-align: center;
+    }
+
+    .score-header {
+      font-size: 0.9rem;
+      color: #1e40af;
+      font-weight: 600;
+    }
+
+    .score-display {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin: 8px 0;
+    }
+
+    .score-note {
+      font-size: 0.85rem;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator-card">
+  <h1 class="title">2026 JC Rank Point Calculator</h1>
+  <p class="subtitle">Based on the new MOE 70-Point UAS System</p>
+
+  <div class="section-header">Core Subjects</div>
+  
+  <div class="form-row">
+    <label for="h2_1">H2 Subject 1</label>
+    <select id="h2_1" onchange="calculateScore()">
+      <option value="20">A (20)</option>
+      <option value="17.5">B (17.5)</option>
+      <option value="15">C (15)</option>
+      <option value="12.5">D (12.5)</option>
+      <option value="10">E (10)</option>
+      <option value="5">S (5)</option>
+      <option value="0">U (0)</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <label for="h2_2">H2 Subject 2</label>
+    <select id="h2_2" onchange="calculateScore()">
+      <option value="20">A (20)</option>
+      <option value="17.5">B (17.5)</option>
+      <option value="15">C (15)</option>
+      <option value="12.5">D (12.5)</option>
+      <option value="10">E (10)</option>
+      <option value="5">S (5)</option>
+      <option value="0">U (0)</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <label for="h2_3">H2 Subject 3</label>
+    <select id="h2_3" onchange="calculateScore()">
+      <option value="20">A (20)</option>
+      <option value="17.5">B (17.5)</option>
+      <option value="15">C (15)</option>
+      <option value="12.5">D (12.5)</option>
+      <option value="10">E (10)</option>
+      <option value="5">S (5)</option>
+      <option value="0">U (0)</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <label for="gp">H1 General Paper</label>
+    <select id="gp" onchange="calculateScore()">
+      <option value="10">A (10)</option>
+      <option value="8.75">B (8.75)</option>
+      <option value="7.5">C (7.5)</option>
+      <option value="6.25">D (6.25)</option>
+      <option value="5">E (5)</option>
+      <option value="2.5">S (2.5)</option>
+      <option value="0">U (0)</option>
+    </select>
+  </div>
+
+  <div class="section-header">Optional Subjects</div>
+
+  <div class="form-row">
+    <label for="fourth_sub">4th Subject (H1/H2)</label>
+    <select id="fourth_sub" onchange="calculateScore()">
+      <option value="none">None</option>
+      <option value="10">A (10)</option>
+      <option value="8.75">B (8.75)</option>
+      <option value="7.5">C (7.5)</option>
+      <option value="6.25">D (6.25)</option>
+      <option value="5">E (5)</option>
+      <option value="2.5">S (2.5)</option>
+      <option value="0">U (0)</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <label for="mtl">H1 Mother Tongue</label>
+    <select id="mtl" onchange="calculateScore()">
+      <option value="none">None</option>
+      <option value="10">A (10)</option>
+      <option value="8.75">B (8.75)</option>
+      <option value="7.5">C (7.5)</option>
+      <option value="6.25">D (6.25)</option>
+      <option value="5">E (5)</option>
+      <option value="2.5">S (2.5)</option>
+      <option value="0">U (0)</option>
+    </select>
+  </div>
+
+  <div class="score-container">
+    <div class="score-header">University Admission Score (UAS)</div>
+    <div class="score-display" id="final-score">70.00 / 70</div>
+    <div class="score-note" id="explanation">Based on 3 H2s + H1 GP.</div>
+  </div>
+</div>
+
+<script>
+  function calculateScore() {
+    // Collect core inputs
+    const coreIds = ['h2_1', 'h2_2', 'h2_3', 'gp'];
+    let baseScore = 0;
+    
+    for (let i = 0; i < coreIds.length; i++) {
+      baseScore += parseFloat(document.getElementById(coreIds[i]).value);
+    }
+
+    // Check optional dropdown selections
+    const fourthSelect = document.getElementById('fourth_sub').value;
+    const mtlSelect = document.getElementById('mtl').value;
+
+    const hasFourth = fourthSelect !== 'none';
+    const hasMtl = mtlSelect !== 'none';
+
+    const fourthVal = hasFourth ? parseFloat(fourthSelect) : 0;
+    const mtlVal = hasMtl ? parseFloat(mtlSelect) : 0;
+
+    // Track best calculation route
+    let topScore = baseScore;
+    let noteText = "Based on 3 H2s + H1 GP.";
+
+    // Compare available permutations
+    if (hasFourth) {
+      const scoreWithFourth = ((baseScore + fourthVal) / 80) * 70;
+      if (scoreWithFourth > topScore) {
+        topScore = scoreWithFourth;
+        noteText = "Includes 4th Content Subject (Improved your score!).";
+      }
+    }
+
+    if (hasMtl) {
+      const scoreWithMtl = ((baseScore + mtlVal) / 80) * 70;
+      if (scoreWithMtl > topScore) {
+        topScore = scoreWithMtl;
+        noteText = "Includes Mother Tongue (Improved your score!).";
+      }
+    }
+
+    if (hasFourth && hasMtl) {
+      const scoreWithBoth = ((baseScore + fourthVal + mtlVal) / 90) * 70;
+      if (scoreWithBoth > topScore) {
+        topScore = scoreWithBoth;
+        noteText = "Includes 4th Content Subject and Mother Tongue (Improved your score!).";
+      }
+    }
+
+    // Fallback message when optional subjects exist but drag score down
+    if (topScore === baseScore && (hasFourth || hasMtl)) {
+      noteText = "Optional subjects were excluded because they did not improve your base score.";
+    }
+
+    // Render output
+    document.getElementById('final-score').innerText = topScore.toFixed(2) + " / 70";
+    document.getElementById('explanation').innerText = noteText;
+  }
+
+  // Initial calculation on page render
+  calculateScore();
+</script>
+
+</body>
+</html>
